@@ -1,0 +1,30 @@
+body{
+    background-color: #ffeebf;
+}
+
+#welcome{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Albert Sans', sans-serif;
+    background-color: #e3ded1;
+    border-radius: 50px;
+    width: 90%;
+    margin: 0 auto;
+    margin-top: 40px;
+    padding: 30px;
+    padding-bottom: 400px;
+    gap: 1rem
+}
+
+#beginning{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Verdana', sans-serif;
+}
+
+.info_section{
+    display: inline;
+    font-family: 'Verdana', sans-serif;
+}
