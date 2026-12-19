@@ -7,7 +7,7 @@ body{
     flex-direction: column;
     align-items: center;
     font-family: 'Albert Sans', sans-serif;
-    background-color: #e3ded1;
+    background-color: #ffc573;
     border-radius: 50px;
     width: 90%;
     margin: 0 auto;
@@ -27,4 +27,27 @@ body{
 .info_section{
     display: inline;
     font-family: 'Verdana', sans-serif;
+}
+
+#noise_interaction{
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    background-color: #ffc573;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Albert Sans', sans-serif;
+    gap: 30px;
+    border-radius: 10px;
+}
+
+.noise_bar{
+    background-color: #e3a446;
+    display: inline-block;
+    height: 50px;
+    border-radius: 30px;
+}
+
+#cockatoo_noise{
+    width: 80%;
 }
