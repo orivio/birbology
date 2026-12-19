@@ -49,5 +49,17 @@ body{
 }
 
 #cockatoo_noise{
-    width: 80%;
+    width: 60%;
+}
+
+#noise_comparison{
+    background-color: burlywood;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+#modified_decibel{
+    background-color: burlywood;
+    border-radius: 10px;
+    padding: 10px;
 }

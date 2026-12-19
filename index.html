@@ -42,12 +42,13 @@
 
         <div id="noise_interaction">
 
-            <p>Max Moluccan Cockatoo Volume:</p>
+            <p>Max Moluccan Cockatoo Volume vs. Other Sounds:</p>
             <div class="noise_bar" id="cockatoo_noise"></div>
-            <div class="noise_bar" id="modifiable_noise"></div>
-            <input type="range" id="noise_mod" min="0" max="200">
+            <div class="noise_bar" id="modifiable_noise" style="width: 0px;"></div>
+            <input type="range" id="noise_mod" min="0" max="225" value="0">
             <p style="margin: 0 auto">^ Change your volume here! ^</p>
-            <p id="modified_decibel"></p>
+            <p id="modified_decibel" style="margin: 0 auto;">0 db</p>
+            <p id="noise_comparison" style="margin: 0 auto;">Silence.</p>
         </div>
     </body>
 </html>
