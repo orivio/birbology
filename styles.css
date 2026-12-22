@@ -32,19 +32,9 @@ body{
 
 .info_text{
     padding-left: 20px;
+    font-family: 'Albert Sans', sans-serif;
 }
 
-#noise_interaction{
-    display: flex;
-    flex-direction: column;
-    width: 90%;
-    background-color: #ffc573;
-    margin: 0 auto;
-    padding: 20px;
-    font-family: 'Albert Sans', sans-serif;
-    gap: 30px;
-    border-radius: 10px;
-}
 
 .noise_bar{
     background-color: #e3a446;
@@ -67,4 +57,21 @@ body{
     background-color: burlywood;
     border-radius: 10px;
     padding: 10px;
+}
+
+#food_input{
+    margin: 0 auto;
+    display: flex;
+}
+
+.interactable_section{
+    background-color: #ffc573;
+    padding: 20px;
+    border-radius: 10px;
+    width: 90%;
+    margin: 0 auto;
+    font-family: 'Albert Sans', sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
 }
