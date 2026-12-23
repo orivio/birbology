@@ -1,3 +1,11 @@
+const mouse_x = 0
+const mouse_y = 0
+
+document.addEventListener('mousemove', (event) =>{
+    mouse_x = event.clientX;
+    mouse_y = event.clientY
+})
+
 const noise_slider = document.getElementById("noise_mod");
 const mod_dec = document.getElementById("modified_decibel");
 const noise_bar = document.getElementById("modifiable_noise")
@@ -47,3 +55,39 @@ noise_slider.addEventListener("input", () => {
             break;
     }
 });
+
+const d_foods = document.getElementsByClassName("draggables");
+const canvas = document.getElementById("interact_canvas");
+const ctx = canvas.getContext("2d");
+
+function drawCirc(){
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+    const canvas_rect = canvas.getBoundingClientRect();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = 0; i < d_foods.length; i++){
+        const temp = d_foods[i].getBoundingClientRect();
+        const x = (temp.left - canvas_rect.left) + (temp.width/2);
+        const y = (temp.top - canvas_rect.top) + (temp.height/2);
+        ctx.beginPath();
+        ctx.fillStyle = 'burlywood';
+        ctx.arc(x, y, 50, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+function dragCirc(food){
+    food.style.left = mouse_x + "px";
+    food.style.top = mouse_y + "px";
+}
+
+window.addEventListener("load", drawCirc);
+window.addEventListener("resize", drawCirc);
+for(let i = 0; i < d_foods.length; i++){
+    const temp = d_foods[i];
+    const isDragging = false;
+    temp.addEventListener('mousedown', (e) => {
+        isDragging = true
+    })
+}

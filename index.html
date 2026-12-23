@@ -102,23 +102,30 @@
 
         </div>
         <div id="sensitive_interact" class="interactable_section">
+            <canvas id="interact_canvas" width="300" height="300"></canvas>
 
             <div class="items">
-                <div id="avocado" class="draggables" draggable="true">Avocado</div>
-                <div id="carrot" class="draggables" draggable="true">Carrot</div>
-                <div id="apple_seeds" class="draggables" draggable="true">Apple seeds</div>
-                <div id="chocolate" class="draggables" draggable="true">Chocolate</div>
-                <div id="milk" class="draggables" draggable="true">Milk</div>
-                <div id="chicken" class="draggables" draggable="true">Chicken</div>
-                <div id="onions" class="draggables" draggable="true">Onions</div>
-                <div id="uncooked_beans" class="draggables" draggable="true">Uncooked beans</div>
-                <div id="eggs" class="draggables" draggable="true">Eggs</div>
+                <div id="avocado" class="draggables" draggable="true" data-type="dangerous">Avocado</div>
+                <div id="carrot" class="draggables" draggable="true" data-type="safe">Carrot</div>
+                <div id="apple_seeds" class="draggables" draggable="true" data-type="dangerous">Apple seeds</div>
+                <div id="chocolate" class="draggables" draggable="true" data-type="dangerous">Chocolate</div>
+                <div id="milk" class="draggables" draggable="true" data-type="dangerous">Milk</div>
+                <div id="chicken" class="draggables" draggable="true" data-type="safe">Chicken</div>
+                <div id="onions" class="draggables" draggable="true" data-type="dangerous">Onions</div>
+                <div id="uncooked_beans" class="draggables" draggable="true" data-type="dangerous">Uncooked beans</div>
+                <div id="eggs" class="draggables" draggable="true" data-type="safe">Eggs</div>
             </div>
 
             <div class="drop_zones">
-                <div class="dropzone" id="safe"></div>
-                <div class="dropzone" id="dangerous"></div>
+                <div class="dropzone" id="safe">
+                    <h4>Bird-Safe</h4>
+                </div>
+                <div class="dropzone" id="dangerous">
+                    <h4>Do NOT feed</h4>
+                </div>
             </div>
+
+            <button id="check_button">Check</button>
         </div>
     </body>
 </html>
