@@ -57,10 +57,11 @@ noise_slider.addEventListener("input", () => {
 });
 
 const d_foods = document.getElementsByClassName("draggables");
+const foods_arr = Array.from(d_foods)
 const canvas = document.getElementById("interact_canvas");
 const ctx = canvas.getContext("2d");
 
-function drawCirc(){
+/*function drawCirc(){
     canvas.width = canvas.offsetWidth;
     canvas.height = canvas.offsetHeight;
     const canvas_rect = canvas.getBoundingClientRect();
@@ -75,17 +76,17 @@ function drawCirc(){
         ctx.arc(x, y, 50, 0, Math.PI * 2);
         ctx.fill();
     }
-}
+}*/
 
 function dragCirc(food){
     food.style.left = mouse_x + "px";
     food.style.top = mouse_y + "px";
 }
 
-window.addEventListener("load", drawCirc);
-window.addEventListener("resize", drawCirc);
-for(let i = 0; i < d_foods.length; i++){
-    const temp = d_foods[i];
+//window.addEventListener("load", drawCirc);
+//window.addEventListener("resize", drawCirc);
+for(let i = 0; i < foods_arr.length; i++){
+    const temp = foods_arr[i];
     const isDragging = false;
     temp.addEventListener('mousedown', (e) => {
         isDragging = true
