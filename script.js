@@ -52,6 +52,9 @@ const foods = document.querySelectorAll(".draggables");
 const zones = document.querySelectorAll(".dropzone");
 const checkButton = document.getElementById("check_button");
 const correctText = document.getElementById("numFoodCorrect");
+const curiosityBox = document.getElementById("curiosityFoods");
+check_clicked = false;
+times_clicked = 0;
 
 foods.forEach(food => {
     let x = 0, y = 0;
@@ -59,10 +62,59 @@ foods.forEach(food => {
 
     food.addEventListener("pointerdown", (e) => {
         if (e.button !== 0) return;
+        times_clicked += 1;
         e.preventDefault();
         food.setPointerCapture(e.pointerId);
         startX = e.clientX - x;
         startY = e.clientY - y;
+        if (check_clicked == true){
+            switch (food.id){
+                case "avocado":
+                    curiosityBox.textContent = "Avocadoes are known for being a super-food. They're really healthy for humans. BUT, they contain a dangerous toxin for birds called persin, which can cause heart damage and fluid buildup that can kill birds.";
+                    break;
+                case "carrot":
+                    curiosityBox.textContent = "People always say that carrots are good for your eyesight. Idk if that's true, but I do know they're good for birds thanks to their vitamin A.";
+                    break;
+                case "apple_seeds":
+                    curiosityBox.textContent = "You probably know that apple seeds contain trace amounts of cyanide, but it's too small an amount to kill a person. Remember though, birds are way smaller than we are, so those small bits of cyanide CAN be deadly to them.";
+                    break;
+                case "chocolate":
+                    curiosityBox.textContent = "Similar to dogs and cats, chocolate is not good for your birdo. It contains theobromine, found in cacao beans, and oftentimes caffeine, both of which can (and almost always are) life-threatening to birds, even in small amounts.";
+                    break;
+                case "milk":
+                    curiosityBox.textContent = "Like quite a few other animals, birds are lactose intolerant. For humans like us, this means that you CAN drink milk, but with some... discomfort. However, for birds, this can be pretty dangerous, as it can cause digestive inflammation and dangerous levels of dehydration.";
+                    break;
+                case "chicken":
+                    curiosityBox.textContent = "You may have heard that a human eating the brain of a monkey can cause deadly neurological problems. However, this is often due to infections and prion-related stuff. For birds, eating chicken or other bird meats isn't really dangerous. However, make sure there's not too much sodium or anything else that should be moderated.";
+                    break;
+                case "onions":
+                    curiosityBox.textContent = "Onions contain sulfur compounds that are notably dangerous for most birds. They can cause digestive irritation and also destroy red blood cells, leading to anemia and life-threatening damage for birdies.";
+                    break;
+                case "uncooked_beans":
+                    curiosityBox.textContent = "Raw beans contain a dangerous lectin called phytohemagglutinin, which damages organs are clumps blood cells, and often causes poisoning really quickly. However, most beans can be safely served to birds if cooked thoroughly enough to destroy their toxins.";
+                    break;
+                case "eggs":
+                    curiosityBox.textContent = "Similar to with chicken, eating eggs and similar bird-based foods isn't necessarily dangerous for birds! See the chicken explanation for a bit more info.";
+                    break;
+                default:
+                    curiosityBox.textContent = "";
+                    break;
+            }
+        }
+        else if(check_clicked == false){
+            if (10 <= times_clicked && times_clicked < 14){
+                curiosityBox.textContent = "What? You expect something to happen if you repeatedly click this box?";
+            }
+            if (20 <= times_clicked && times_clicked < 24){
+                curiosityBox.textContent = "Seriously, what do you expect to happen?";
+            }
+            if(40 <= times_clicked && times_clicked < 50){
+                curiosityBox.textContent = "I'm warning you, you're wasting your time.";
+            }
+            if(100 < times_clicked){
+                curiosityBox.textContent = "I told you that you were wasting your time. Your fault, not mine.";
+            }
+        }
     });
 
     food.addEventListener("pointermove", (e) => {
@@ -76,6 +128,7 @@ foods.forEach(food => {
 
 checkButton.addEventListener("click", () => {
     let numCorrect = 0;
+    check_clicked = true;
     foods.forEach(food => {
         const f = food.getBoundingClientRect();
         const cx = f.left + f.width / 2;
