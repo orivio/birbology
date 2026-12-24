@@ -28,7 +28,7 @@
         <div id="noise" class="info_section">
             <h3 class="info_text">exhibit a: birds are LOUD!</h3>
             <p class="info_text">If you cherish your hearing, you <i>miiigghhttt</i> want to reconsider getting a bird. Some parrot species, especially larger ones (and SPECIFICALLY cockatoos =_=), can reach DEAFENINGLY high volumes.
-                <br>Don't believe me? Well, according to Guiness World Records, peak Moluccan Cockatoo volume reaches up to 135db. One hundred and thirty five. 
+                <br>Don't believe me? Well, according to Guinness World Records, peak Moluccan Cockatoo volume reaches up to 135db. One hundred and thirty five. 
                 They're considered the world's loudest parrot, with average loud vocalizations hovering around 120db.</p>
             
             <p class="info_text">Now, don't get me wrong, tiny(ish) birds like cockatiels, ringnecks, and others can make adorably pleasant sounds! My cockatiel, Ash, starts every morning serenading us at the breakfast table.
@@ -61,7 +61,7 @@
 
             <p class="info_text">Speaking of other parrots, let's revisit our cockatoo friends. If we zoom in on larger species, like the Moluccan and Umbrella cockatoos, you might be a
                 <i>little</i> shocked. On average, a properly cared for Moluccan cockatoo can live up to 70, <strong>sometimes even 80 years</strong>. It's similar for Umbrellas, who can live up to
-                80 years as well. For reference, the average human lifespan, according to a 2026 CDC report, is about 74 years.
+                80 years as well. For reference, the average human lifespan, according to a 2026 CDC report, is about 79 years.
             </p>
 
             <p class="info_text">That's right. Some birds can live so long that they <i>outlive their owners</i>. Even smaller species, like the cockatiel (a pocket-sized cockatoo, basically), can live up
@@ -105,17 +105,15 @@
             <canvas id="interact_canvas" width="300" height="300"></canvas>
 
             <div class="items">
-                <div id="avocado" class="draggables" draggable="true" data-type="dangerous">Avocado</div>
-                <!--
-                <div id="carrot" class="draggables" draggable="true" data-type="safe">Carrot</div>
-                <div id="apple_seeds" class="draggables" draggable="true" data-type="dangerous">Apple seeds</div>
-                <div id="chocolate" class="draggables" draggable="true" data-type="dangerous">Chocolate</div>
-                <div id="milk" class="draggables" draggable="true" data-type="dangerous">Milk</div>
-                <div id="chicken" class="draggables" draggable="true" data-type="safe">Chicken</div>
-                <div id="onions" class="draggables" draggable="true" data-type="dangerous">Onions</div>
-                <div id="uncooked_beans" class="draggables" draggable="true" data-type="dangerous">Uncooked beans</div>
-                <div id="eggs" class="draggables" draggable="true" data-type="safe">Eggs</div>
-                -->
+                <div id="avocado" class="draggables" data-type="dangerous">Avocado</div>
+                <div id="carrot" class="draggables" data-type="safe">Carrot</div>
+                <div id="apple_seeds" class="draggables" data-type="dangerous">Apple seeds</div>
+                <div id="chocolate" class="draggables" data-type="dangerous">Chocolate</div>
+                <div id="milk" class="draggables" data-type="dangerous">Milk</div>
+                <div id="chicken" class="draggables" data-type="safe">Chicken</div>
+                <div id="onions" class="draggables" data-type="dangerous">Onions</div>
+                <div id="uncooked_beans" class="draggables" data-type="dangerous">Uncooked beans</div>
+                <div id="eggs" class="draggables" data-type="safe">Eggs</div>
             </div>
 
             <div class="drop_zones">
@@ -128,6 +126,7 @@
             </div>
 
             <button id="check_button">Check</button>
+            <p id="numFoodCorrect"></p>
         </div>
     </body>
 </html>

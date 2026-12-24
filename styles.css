@@ -93,7 +93,6 @@ body{
 
 .items, .drop_zones{
     position: relative;
-    z-index: 2;
 }
 
 .items{
@@ -101,11 +100,18 @@ body{
     flex-wrap: wrap;
     gap: 50px;
     padding: 30px 0;
+    z-index: 2;
 }
 
 .draggables{
     padding: 8px 12px;
-    position: absolute;
+    position: relative;
+    min-height: 50px;
+    touch-action: none;
+    user-select: none;
+    background-color: #ffeebf;
+    border-radius: 30px;
+    align-content: center;
 }
 
 .dropzone{
@@ -117,6 +123,9 @@ body{
     width: 100%;
     height: 200px;
     justify-content: center;
+    min-width: 150px;
+    min-height: 150px;
+    border: 2px dashed gray;
 }
 
 .drop_zones{
@@ -125,6 +134,7 @@ body{
     gap: 20px;
     margin: 0 auto;
     width: 100%;
+    z-index: 1;
 }
 
 #check_button{
@@ -139,4 +149,8 @@ body{
 
 #check_button:active{
     background-color:#decf9e
+}
+
+#numFoodCorrect{
+    margin: 0 auto;
 }

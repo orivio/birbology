@@ -1,11 +1,3 @@
-const mouse_x = 0
-const mouse_y = 0
-
-document.addEventListener('mousemove', (event) =>{
-    mouse_x = event.clientX;
-    mouse_y = event.clientY
-})
-
 const noise_slider = document.getElementById("noise_mod");
 const mod_dec = document.getElementById("modified_decibel");
 const noise_bar = document.getElementById("modifiable_noise")
@@ -39,7 +31,7 @@ noise_slider.addEventListener("input", () => {
             n_comp.textContent = "After a while, these cause serious hearing damage. An approaching subway, or a motorcycle.";
             break;
         case (temp > 110 && temp <= 135):
-            n_comp.textContent = "Really loud. Nearby thunder, or a loud concert.";
+            n_comp.textContent = "Really loud. Nearby thunder, or a loud concert. I'm ngl I wish I had better examples lol.";
             break;
         case (temp > 135 && temp <= 150):
             n_comp.textContent = "You REALLY should get some hearing protection. A closeby jet engine, or a loud train horn.";
@@ -51,44 +43,61 @@ noise_slider.addEventListener("input", () => {
             n_comp.textContent = "The atmospheric sound limit. Sound waves become shock waves. A nearby meteor, or something even crazier!";
             break;
         default:
-            n_comp.textContent = "Silence.";
+            n_comp.textContent = "Silence. What did you expect?";
             break;
     }
 });
 
-const d_foods = document.getElementsByClassName("draggables");
-const foods_arr = Array.from(d_foods)
-const canvas = document.getElementById("interact_canvas");
-const ctx = canvas.getContext("2d");
+const foods = document.querySelectorAll(".draggables");
+const zones = document.querySelectorAll(".dropzone");
+const checkButton = document.getElementById("check_button");
+const correctText = document.getElementById("numFoodCorrect");
 
-/*function drawCirc(){
-    canvas.width = canvas.offsetWidth;
-    canvas.height = canvas.offsetHeight;
-    const canvas_rect = canvas.getBoundingClientRect();
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+foods.forEach(food => {
+    let x = 0, y = 0;
+    let startX, startY;
 
-    for (let i = 0; i < d_foods.length; i++){
-        const temp = d_foods[i].getBoundingClientRect();
-        const x = (temp.left - canvas_rect.left) + (temp.width/2);
-        const y = (temp.top - canvas_rect.top) + (temp.height/2);
-        ctx.beginPath();
-        ctx.fillStyle = 'burlywood';
-        ctx.arc(x, y, 50, 0, Math.PI * 2);
-        ctx.fill();
-    }
-}*/
+    food.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        food.setPointerCapture(e.pointerId);
+        startX = e.clientX - x;
+        startY = e.clientY - y;
+    });
 
-function dragCirc(food){
-    food.style.left = mouse_x + "px";
-    food.style.top = mouse_y + "px";
-}
+    food.addEventListener("pointermove", (e) => {
+        if (!food.hasPointerCapture(e.pointerId)) return;
+        x = e.clientX - startX;
+        y = e.clientY - startY;
+        food.style.transform = `translate(${x}px, ${y}px)`;
+    });
+});
 
-//window.addEventListener("load", drawCirc);
-//window.addEventListener("resize", drawCirc);
-for(let i = 0; i < foods_arr.length; i++){
-    const temp = foods_arr[i];
-    const isDragging = false;
-    temp.addEventListener('mousedown', (e) => {
-        isDragging = true
-    })
-}
+
+checkButton.addEventListener("click", () => {
+    let numCorrect = 0;
+    foods.forEach(food => {
+        const f = food.getBoundingClientRect();
+        const cx = f.left + f.width / 2;
+        const cy = f.top + f.height / 2;
+
+        const zone = Array.from(zones).find(z => {
+            const r = z.getBoundingClientRect();
+            return cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom;
+        });
+
+        if (!zone) {
+            food.style.outline = "";
+            return;
+        }
+        if (zone.id === food.dataset.type){
+            food.style.outline = "3px solid green";
+            numCorrect += 1;
+        }
+        else{
+            food.style.outline = "3px solid red";
+        }
+    });
+    correctText.textContent = `${numCorrect}/${foods.length}`
+});
+
