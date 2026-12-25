@@ -78,14 +78,14 @@ foods.forEach(food => {
                 case "apple_seeds":
                     curiosityBox.textContent = "You probably know that apple seeds contain trace amounts of cyanide, but it's too small an amount to kill a person. Remember though, birds are way smaller than we are, so those small bits of cyanide CAN be deadly to them.";
                     break;
-                case "chocolate":
-                    curiosityBox.textContent = "Similar to dogs and cats, chocolate is not good for your birdo. It contains theobromine, found in cacao beans, and oftentimes caffeine, both of which can (and almost always are) life-threatening to birds, even in small amounts.";
+                case "chicken":
+                    curiosityBox.textContent = "You may have heard that a human eating the brain of a monkey can cause deadly neurological problems. However, this is often due to infections and prion-related stuff. For birds, eating chicken or other bird meats isn't really dangerous. However, make sure there's not too much sodium or anything else that should be moderated.";
                     break;
                 case "milk":
                     curiosityBox.textContent = "Like quite a few other animals, birds are lactose intolerant. For humans like us, this means that you CAN drink milk, but with some... discomfort. However, for birds, this can be pretty dangerous, as it can cause digestive inflammation and dangerous levels of dehydration.";
                     break;
-                case "chicken":
-                    curiosityBox.textContent = "You may have heard that a human eating the brain of a monkey can cause deadly neurological problems. However, this is often due to infections and prion-related stuff. For birds, eating chicken or other bird meats isn't really dangerous. However, make sure there's not too much sodium or anything else that should be moderated.";
+                case "chocolate":
+                    curiosityBox.textContent = "Similar to dogs and cats, chocolate is not good for your birdo. It contains theobromine, found in cacao beans, and oftentimes caffeine, both of which can (and almost always are) life-threatening to birds, even in small amounts.";
                     break;
                 case "onions":
                     curiosityBox.textContent = "Onions contain sulfur compounds that are notably dangerous for most birds. They can cause digestive irritation and also destroy red blood cells, leading to anemia and life-threatening damage for birdies.";
@@ -96,17 +96,19 @@ foods.forEach(food => {
                 case "eggs":
                     curiosityBox.textContent = "Similar to with chicken, eating eggs and similar bird-based foods isn't necessarily dangerous for birds! See the chicken explanation for a bit more info.";
                     break;
+                case "cilantro":
+                    curiosityBox.textContent = "Cilantro is actually pretty good for birds, despite its unique taste. It's got vitamins A, C, and K, and it's healthy in several ways."
+                    break;
+                case "orange":
+                    curiosityBox.textContent = "Oranges are safe, but like any other food, in moderation. They can be a nice treat, due to their unique flavor, but limit how much you give your birds oranges, because they're really sweet and acidic."
                 default:
                     curiosityBox.textContent = "";
                     break;
             }
         }
         else if(check_clicked == false){
-            if (10 <= times_clicked && times_clicked < 14){
-                curiosityBox.textContent = "What? You expect something to happen if you repeatedly click this box?";
-            }
             if (20 <= times_clicked && times_clicked < 24){
-                curiosityBox.textContent = "Seriously, what do you expect to happen?";
+                curiosityBox.textContent = "What? You expect something to happen if you repeatedly click this box?";
             }
             if(40 <= times_clicked && times_clicked < 50){
                 curiosityBox.textContent = "I'm warning you, you're wasting your time.";
