@@ -156,3 +156,14 @@ checkButton.addEventListener("click", () => {
     correctText.textContent = `${numCorrect}/${foods.length}`
 });
 
+
+const parrot = document.getElementById("parrot_button");
+const panel = document.getElementById("quoteunquoteAI");
+parrot.addEventListener("click", () => {
+    if (panel.style.visibility == "visible"){
+        panel.style.visibility = "hidden";
+    }
+    else{
+        panel.style.visibility = "visible";
+    }
+});

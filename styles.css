@@ -153,3 +153,36 @@ body{
 #numFoodCorrect{
     margin: 0 auto;
 }
+
+#parrot_button{
+    font-family: 'Albert Sans', sans-serif;
+    background-color: aliceblue;
+    width: 5%;
+    text-align: center;
+    border-radius: 10px;
+    padding: 10px;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+#quoteunquoteAI{
+    visibility: hidden;
+    font-family: 'Albert Sans', sans-serif;
+    background-color: #adb9cc;
+    padding: 10px;
+    position: fixed;
+    margin: 0 auto;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 10px;
+}
+
+.ai_panel_text{
+    background-color: #59606b;
+    padding: 10px;
+    max-width: 90%;
+    border-radius: 10px;
+}
