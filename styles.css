@@ -175,14 +175,40 @@ body{
     position: fixed;
     margin: 0 auto;
     top: 50%;
-    left: 50%;
+    right: -20%;
     transform: translate(-50%, -50%);
     border-radius: 10px;
+    width: 40%;
+    height: 90%;
 }
 
-.ai_panel_text{
+.ai_text, .ai_input{
     background-color: #59606b;
     padding: 10px;
     max-width: 90%;
+    width: fit-content;
     border-radius: 10px;
+    color: aliceblue;
+    display: flex;
+}
+
+.ai_text{
+    justify-self: start;
+}
+
+.ai_input{
+    justify-self: end;
+}
+
+#ai_textbox{
+    width: 95%;
+    border: none;
+    border-radius: 10px;
+    height: 5%;
+    padding: 10px;
+    display: flex;
+    justify-self: center;
+    font-family: 'Albert Sans', sans-serif;
+    position: fixed;
+    bottom: 5%;
 }

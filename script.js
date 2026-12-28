@@ -167,3 +167,39 @@ parrot.addEventListener("click", () => {
         panel.style.visibility = "visible";
     }
 });
+
+function rand_start(){
+    const temp = Math.random();
+    if (temp < 0.25){
+        return "Braak!";
+    }
+    else if (temp >= 0.25 && temp < 0.5){
+        return "Tweet!";
+    }
+    else if (temp >= 0.5 && temp < 0.75){
+        return "Squawk!";
+    }
+    else if (temp >= 0.75 && temp < 0.98){
+        return "*SCREECH*!";
+    }
+    else{
+        return "Shall I compare thee to a summer’s day? Thou art more lovely and more temperate: Rough winds do shake the darling buds of May, And summer’s lease hath all too short a date; Sometime too hot the eye of heaven shines, And often is his gold complexion dimm'd; And every fair from fair sometime declines, By chance or nature’s changing course untrimm'd; But thy eternal summer shall not fade, Nor lose possession of that fair thou ow’st; Nor shall death brag thou wander’st in his shade, When in eternal lines to time thou grow’st: So long as men can breathe or eyes can see, So long lives this, and this gives life to thee.";
+    }
+}
+
+const ai_input = document.getElementById("ai_textbox");
+ai_input.addEventListener("keydown", (e) =>{
+    if (e.key === 'Enter'){
+        const written_inp = document.createElement("p");
+        written_inp.classList.add("ai_input");
+        written_inp.textContent = ai_input.value;
+        panel.appendChild(written_inp);
+        setTimeout(() => {
+            const return_msg = document.createElement("p");
+            return_msg.classList.add("ai_text");
+            return_msg.textContent = rand_start() + " " + ai_input.value;
+            panel.appendChild(return_msg);
+            ai_input.value = "";
+        }, 1000);
+    }
+});
