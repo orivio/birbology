@@ -13,8 +13,18 @@ body{
     margin: 0 auto;
     margin-top: 40px;
     padding: 30px;
-    padding-bottom: 400px;
     gap: 1rem
+}
+
+#birdphotos{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    justify-content: center;
+}
+
+.ashphotos{
+    border-radius: 30px;
 }
 
 #beginning{
@@ -164,7 +174,7 @@ body{
     position: fixed;
     bottom: 20px;
     right: 20px;
-    z-index: 9999;
+    z-index: 4;
 }
 
 #quoteunquoteAI{
@@ -180,6 +190,7 @@ body{
     border-radius: 10px;
     width: 40%;
     height: 90%;
+    z-index: 3;
 }
 
 .ai_text, .ai_input{
